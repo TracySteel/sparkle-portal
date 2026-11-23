@@ -75,6 +75,14 @@ export const SECTIONS = [
         color: "#4fbf7a",
       },
       {
+        id: "floatydeep",
+        label: "Floaty Deep",
+        blurb: "swim down through the sea as the bunny, the crab or Little Ode, collect glowing plankton for the mermaid's lantern, and say hello to the shy Deep Sea Being.",
+        url: "https://floatydeep.shimmergirlsparklebutt.com",
+        icon: "🌊",
+        color: "#3b82c4",
+      },
+      {
         id: "squirrel",
         label: "Squirrel Run",
         blurb: "bound through the treetops as Early or Twirly and beat the magpies to the monkey nuts.",
