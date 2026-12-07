@@ -91,6 +91,14 @@ export const SECTIONS = [
         color: "#ff7aa2",
       },
       {
+        id: "grabby",
+        label: "Grabby Hands",
+        blurb: "three raccoons by moonlight: rummage the bins for cheese, build a wobbly raccoon tower, sneak past a goose in a trench coat, ride a wheelie bin down Cheddar Lane and tiptoe home. MORE GRABBING.",
+        url: "https://grabby.shimmergirlsparklebutt.com",
+        icon: "🦝",
+        color: "#8f7fc4",
+      },
+      {
         id: "squirrel",
         label: "Squirrel Run",
         blurb: "bound through the treetops as Early or Twirly and beat the magpies to the monkey nuts.",
