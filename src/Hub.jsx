@@ -34,7 +34,8 @@ function readHash() {
 // a card's `badge` can carry an `until` date; after it, the badge quietly disappears
 const badgeLive = (b) => b && (!b.until || Date.now() < Date.parse(b.until));
 
-function Card({ item }) {
+function Card({ item, picture = false }) {
+  const pic = picture && item.image;
   const status = item.locked
     ? "🔒 private"
     : item.soon
@@ -42,11 +43,8 @@ function Card({ item }) {
       : badgeLive(item.badge)
         ? item.badge.text
         : null;
-  return (
-    <article
-      className={`card${item.soon ? " card-soon" : ""}`}
-      style={{ "--c": item.color }}
-    >
+  const main = (
+    <>
       <div className="card-blob" aria-hidden="true">{item.icon}</div>
       <div className="card-body">
         <h3 className="card-title">
@@ -74,6 +72,23 @@ function Card({ item }) {
           </div>
         )}
       </div>
+    </>
+  );
+  return (
+    <article
+      className={`card${item.soon ? " card-soon" : ""}${pic ? " card-pic" : ""}`}
+      style={{ "--c": item.color }}
+    >
+      {pic ? (
+        <>
+          <div className="card-shot" aria-hidden="true">
+            <img src={item.image} alt="" width="640" height="336" loading="lazy" decoding="async" />
+          </div>
+          <div className="card-main">{main}</div>
+        </>
+      ) : (
+        main
+      )}
     </article>
   );
 }
@@ -244,7 +259,7 @@ export default function Hub() {
             <div className="grid">
               {s.items
                 .filter((i) => !(filter === "all" && !q && i.id === "tgc"))
-                .map((i) => <Card key={i.id} item={i} />)}
+                .map((i) => <Card key={i.id} item={i} picture={s.pictures} />)}
             </div>
           </section>
         ))}
