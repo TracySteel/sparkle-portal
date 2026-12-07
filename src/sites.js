@@ -83,6 +83,14 @@ export const SECTIONS = [
         color: "#3b82c4",
       },
       {
+        id: "capri",
+        label: "Capri",
+        blurb: "yodel your way from the meadow to the stars as a small round goat. wake the flowers, call the baby goats home, eat through a cheese tunnel and sail a chutney lake.",
+        url: "https://capri.shimmergirlsparklebutt.com",
+        icon: "🐐",
+        color: "#ff7aa2",
+      },
+      {
         id: "squirrel",
         label: "Squirrel Run",
         blurb: "bound through the treetops as Early or Twirly and beat the magpies to the monkey nuts.",
