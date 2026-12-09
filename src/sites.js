@@ -73,6 +73,15 @@ export const SECTIONS = [
         color: "#3b82c4",
       },
       {
+        id: "bigmarch",
+        label: "The Big March",
+        blurb: "one little orange crab, a hundred million red ones. wake the sleepy crabs, stay damp, cross the crab bridges, dance the Moon Dance and bring the tiny ones home.",
+        url: "https://bigmarch.shimmergirlsparklebutt.com",
+        image: "/og/bigmarch.webp",
+        icon: "🦀",
+        color: "#d9372b",
+      },
+      {
         id: "capri",
         label: "Capri",
         blurb: "yodel your way from the meadow to the stars as a small round goat. wake the flowers, call the baby goats home, eat through a cheese tunnel and sail a chutney lake.",
@@ -109,6 +118,15 @@ export const SECTIONS = [
         icon: "🥨",
         color: "#e0a458",
         race: "https://fetchpretzelrace.shimmergirlsparklebutt.com",
+      },
+      {
+        id: "glimble",
+        label: "Glimble Snortsalot",
+        blurb: "a very polite vegetarian badger. dig cosy tunnels, befriend the glowing shimmer worms, smash rocks with cheese, say no thank you to beetles and snort the cubs home under the moon.",
+        url: "https://glimble.shimmergirlsparklebutt.com",
+        image: "/og/glimble.webp",
+        icon: "🦡",
+        color: "#9b82d6",
       },
       {
         id: "mission",
