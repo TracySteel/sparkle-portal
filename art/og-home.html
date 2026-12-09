@@ -1,0 +1,113 @@
+<!doctype html>
+<!-- The homepage's link-preview image (1200×630).
+     Re-render: see art/README.md. Uses the game previews in public/og. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>shimmergirlsparklebutt preview</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    position: relative;
+    font-family: "Quicksand", sans-serif;
+    color: #4b3358;
+    background:
+      radial-gradient(circle at 8% 14%, #ffd6ea 0, transparent 30%),
+      radial-gradient(circle at 46% 4%, #dff3ff 0, transparent 26%),
+      radial-gradient(circle at 30% 96%, #fff3c4 0, transparent 30%),
+      radial-gradient(circle at 4% 88%, #e2fbe9 0, transparent 26%),
+      radial-gradient(rgba(255, 140, 190, 0.2) 2px, transparent 2.2px) 0 0 / 26px 26px,
+      #fff5fa;
+  }
+
+  /* left: the name */
+  .text { position: absolute; left: 70px; top: 92px; width: 520px; }
+  .kicker {
+    display: inline-block;
+    font: 600 17px "Fredoka", sans-serif;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #d0609a;
+    background: #fff;
+    padding: 7px 16px;
+    border-radius: 999px;
+    box-shadow: 0 6px 16px -8px rgba(214, 120, 170, 0.6);
+  }
+  h1 {
+    margin-top: 22px;
+    font: 700 84px/0.98 "Fredoka", sans-serif;
+    letter-spacing: -0.5px;
+  }
+  h1 span { color: #ff7eb8; }
+  .tag {
+    margin-top: 22px;
+    font-size: 27px;
+    line-height: 1.35;
+    font-weight: 700;
+    color: #8d6a9b;
+  }
+  .chips { display: flex; gap: 10px; margin-top: 30px; }
+  .chip {
+    font: 600 19px "Fredoka", sans-serif;
+    padding: 9px 16px;
+    border-radius: 999px;
+    background: #fff;
+    border: 2px solid rgba(160, 110, 170, 0.14);
+    box-shadow: 0 6px 14px -9px rgba(214, 120, 170, 0.7);
+  }
+  .chip.night { background: #0b1030; color: #dff6ff; border-color: transparent;
+    box-shadow: 0 0 18px -4px rgba(126, 232, 250, 0.7); }
+  .emoji { position: absolute; left: 70px; bottom: 44px; font-size: 30px; letter-spacing: 6px; }
+
+  /* right: a scattered pile of games */
+  .pile { position: absolute; left: 600px; top: 0; width: 600px; height: 630px; }
+  .shot {
+    position: absolute;
+    width: 268px;
+    padding: 8px 8px 0;
+    background: #fff;
+    border-radius: 22px;
+    box-shadow: 0 18px 34px -16px rgba(120, 60, 110, 0.55), 0 0 0 1.5px rgba(160, 110, 170, 0.12);
+  }
+  .shot img { display: block; width: 100%; aspect-ratio: 640 / 336; object-fit: cover; border-radius: 15px; }
+  .shot b { display: block; font: 600 17px "Fredoka", sans-serif; padding: 7px 6px 9px; color: #4b3358; }
+  .s1 { left: 22px;  top: 40px;  transform: rotate(-6deg); }
+  .s2 { left: 300px; top: 26px;  transform: rotate(5deg); }
+  .s3 { left: 34px;  top: 238px; transform: rotate(3deg); z-index: 2; }
+  .s4 { left: 304px; top: 226px; transform: rotate(-4deg); z-index: 3; }
+  .s5 { left: 16px;  top: 438px; transform: rotate(-3deg); }
+  .s6 { left: 296px; top: 432px; transform: rotate(6deg); z-index: 2; }
+  .bunny { position: absolute; width: 92px; left: 236px; top: 196px; z-index: 5; transform: rotate(-10deg);
+    filter: drop-shadow(0 10px 12px rgba(184, 70, 126, 0.35)); }
+  .spark { position: absolute; font-size: 34px; z-index: 6; }
+</style>
+</head>
+<body>
+  <div class="text">
+    <div class="kicker">✦ the portal ✦</div>
+    <h1>shimmer<span>girl</span><br>sparkle<span>butt</span></h1>
+    <p class="tag">every world we've made,<br>all in one little burrow</p>
+    <div class="chips">
+      <span class="chip">🎮 games</span>
+      <span class="chip">🧸 cosy</span>
+      <span class="chip night">🌙 glow</span>
+      <span class="chip night">🔭 the field</span>
+    </div>
+  </div>
+  <div class="emoji">💖🐰🪱✨🩵💛🐱🦦🌀🦀</div>
+
+  <div class="pile">
+    <div class="shot s1"><img src="../public/og/tgc.webp"><b>Tummy Got Cheese</b></div>
+    <div class="shot s2"><img src="../public/og/capri.webp"><b>Capri</b></div>
+    <div class="shot s3"><img src="../public/og/floatydeep.webp"><b>Floaty Deep</b></div>
+    <div class="shot s4"><img src="../public/og/grabby.webp"><b>Grabby Hands</b></div>
+    <div class="shot s5"><img src="../public/og/bluecluck.webp"><b>Blue Cluck</b></div>
+    <div class="shot s6"><img src="../public/og/floatyxmas.webp"><b>Floaty Christmas</b></div>
+    <img class="bunny" src="../public/favicon.svg" alt="">
+    <span class="spark" style="left:548px;top:8px">✨</span>
+    <span class="spark" style="left:262px;top:420px;font-size:28px">💛</span>
+  </div>
+</body>
+</html>
