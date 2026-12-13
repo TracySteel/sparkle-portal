@@ -27,6 +27,24 @@ const TGC_CARD = {
 
 export const SECTIONS = [
   {
+    id: "colourinjen",
+    showcase: true, // one full-width woodland instead of a grid of cards
+    label: "Colourinjen",
+    icon: "🖍️",
+    mood: "pastel",
+    blurb: "my coloured-in pictures, hanging in a wood that colours itself in.",
+    items: [
+      {
+        id: "colourinjen",
+        label: "Colourinjen",
+        blurb: "my coloured-in pictures, hung in a woodland that colours itself in. pick a season and the whole wood changes. look out for a shy squirrel and a sploshy frog.",
+        url: "https://colourinjen.shimmergirlsparklebutt.com",
+        icon: "🖍️",
+        color: "#e0569a",
+      },
+    ],
+  },
+  {
     id: "games",
     pictures: true, // cards show each game's preview image
     label: "Games",

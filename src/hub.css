@@ -490,6 +490,26 @@
 }
 .card-pic .card-body { padding-top: 10px; }
 
+/* ───────────── showcase: Colourinjen ───────────── */
+.show { border-radius: 32px; overflow: hidden; background: #fffaf0; border: 3px solid #2c1a1c; color: #2c1a1c; box-shadow: 0 18px 40px -20px rgba(90, 50, 60, 0.55); }
+.show-wood { position: relative; display: block; aspect-ratio: 1600 / 600; overflow: hidden; border-bottom: 3px solid #2c1a1c; background: #6fae45; }
+.show-wood img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.7s ease; }
+.show-wood img.is-on { opacity: 1; }
+.show-wood:focus-visible { outline: 4px solid #e0569a; outline-offset: -8px; }
+.show-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 22px; padding: 16px 20px 20px; }
+.show-foot p { flex: 1 1 100%; margin: 0; text-align: center; font-size: 15px; font-weight: 600; line-height: 1.45; text-wrap: balance; }
+.show-seasons { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.show-seasons button { min-height: 42px; padding: 6px 14px; border: 2.5px solid #2c1a1c; border-radius: 12px; background: #f3cf9f; color: #2c1a1c; font-family: "Fredoka", sans-serif; font-size: 14px; font-weight: 600; cursor: pointer; box-shadow: 0 3px 0 #2c1a1c; transition: transform 0.15s, background 0.2s; }
+.show-seasons button:hover { transform: translateY(-2px); }
+.show-seasons button[aria-pressed="true"] { background: #ffe08a; transform: translateY(3px); box-shadow: 0 0 0 #2c1a1c; }
+.show-go { background: #c23a78; box-shadow: 0 5px 0 #8e2455; }
+@media (max-width: 720px) {
+  .show { border-radius: 24px; }
+  .show-wood { aspect-ratio: 16 / 10; }
+  .show-seasons { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; }
+  .show-seasons button { padding: 6px 4px; }
+}
+
 /* neon cards glow instead of casting shadows */
 .mood-neon .card {
   backdrop-filter: blur(4px);

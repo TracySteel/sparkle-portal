@@ -18,3 +18,7 @@ editing (from the `portal` folder):
 
 It deliberately doesn't say how many worlds there are, so it never goes
 out of date.
+
+## Colourinjen banners
+
+`public/colourinjen/<season>.webp` are 1600x600 screenshots of the gallery itself: start `python3 ~/colourinjen/studio.py`, then photograph `http://localhost:8377/?poster&season=winter` (and so on) with headless Chrome. Retake them when new pictures should show.

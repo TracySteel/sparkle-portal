@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { FEATURED, SECTIONS, hostOf } from "./sites.js";
 import "./hub.css";
 
@@ -115,6 +115,63 @@ function Featured() {
         </div>
       </div>
     </section>
+  );
+}
+
+const SEASONS = [
+  { id: "all", label: "All", icon: "🍄" },
+  { id: "spring", label: "Spring", icon: "🌸" },
+  { id: "summer", label: "Summer", icon: "☀️" },
+  { id: "autumn", label: "Autumn", icon: "🍂" },
+  { id: "spooky", label: "Spooky", icon: "🎃" },
+  { id: "winter", label: "Winter", icon: "❄️" },
+];
+
+// the colouring gallery: its season buttons change the picture here, and the link opens that season
+function Showcase({ item }) {
+  const [season, setSeason] = useState("all");
+  const [seen, setSeen] = useState(["all"]); // a season's picture only loads once it's asked for
+  const [shown, setShown] = useState("all"); // ...and only fades in once it's ready
+  const want = useRef("all");
+  const show = (id) => {
+    want.current = id;
+    setSeason(id);
+    const im = new Image();
+    im.src = `/colourinjen/${id}.webp`;
+    im.decode().then(() => {
+      setSeen((v) => (v.includes(id) ? v : [...v, id]));
+      requestAnimationFrame(() => requestAnimationFrame(() => want.current === id && setShown(id)));
+    }, () => {});
+  };
+  const url = season === "all" ? item.url : `${item.url}/?season=${season}`;
+  return (
+    <div className="show">
+      <a className="show-wood" href={url} {...NEW_TAB} aria-label="Visit the Colourinjen gallery">
+        {seen.map((id) => (
+          <img
+            key={id}
+            src={`/colourinjen/${id}.webp`}
+            alt=""
+            width="1600"
+            height="600"
+            loading="lazy"
+            decoding="async"
+            className={id === shown ? "is-on" : ""}
+          />
+        ))}
+      </a>
+      <div className="show-foot">
+        <p>pick a season and the whole wood changes. look out for a shy squirrel and a sploshy frog.</p>
+        <div className="show-seasons" role="group" aria-label="Change the season">
+          {SEASONS.map((x) => (
+            <button key={x.id} aria-pressed={season === x.id} onClick={() => show(x.id)}>
+              <span aria-hidden="true">{x.icon}</span> {x.label}
+            </button>
+          ))}
+        </div>
+        <a className="btn-main show-go" href={url} {...NEW_TAB}>wander in →</a>
+      </div>
+    </div>
   );
 }
 
@@ -256,11 +313,11 @@ export default function Hub() {
               </h2>
               <p>{s.blurb}</p>
             </div>
-            <div className="grid">
+            {s.showcase && !q ? <Showcase item={s.items[0]} /> : <div className="grid">
               {s.items
                 .filter((i) => !(filter === "all" && !q && i.id === "tgc"))
                 .map((i) => <Card key={i.id} item={i} picture={s.pictures} />)}
-            </div>
+            </div>}
           </section>
         ))}
 
