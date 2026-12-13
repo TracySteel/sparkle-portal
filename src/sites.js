@@ -109,6 +109,15 @@ export const SECTIONS = [
         color: "#ff7aa2",
       },
       {
+        id: "dunkingbiscuits",
+        label: "Dunking Biscuits",
+        blurb: "pick a smiley biscuit and hop home across the tea things. dunk just long enough to glow, light the candles on a giant birthday cake, bounce on the picnic jelly, and race the kettle before it whistles.",
+        url: "https://dunkingbiscuits.shimmergirlsparklebutt.com",
+        image: "/og/dunkingbiscuits.webp",
+        icon: "🍪",
+        color: "#c9824a",
+      },
+      {
         id: "grabby",
         label: "Grabby Hands",
         blurb: "three raccoons by moonlight: rummage the bins for cheese, build a wobbly raccoon tower, sneak past a goose in a trench coat, ride a wheelie bin down Cheddar Lane and tiptoe home. MORE GRABBING.",
