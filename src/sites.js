@@ -14,6 +14,19 @@ export const FEATURED = {
   ],
 };
 
+// our film: sits after Cosy on "Everything" (and turns up in search). Streams from YouTube,
+// because the file itself (115 MB) is over Cloudflare's 25 MB limit for site files.
+export const FILM = {
+  label: "The Kettle's On",
+  icon: "🫖",
+  blurb: "a human + an AI, singing together.",
+  about: "i speak my lines, a smooshy crab sings back, and every frame is drawn in code. sound on!",
+  youtube: "DzAwtNNmaRI",
+  length: "4:48",
+  poster: "/film/the-kettles-on.webp",
+  words: "film video music song youtube crab bunny tap", // extra words for the search box
+};
+
 // lives in both Games and Cosy; on "Everything" the featured card stands in for it
 const TGC_CARD = {
   id: "tgc",

@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from "react";
-import { FEATURED, SECTIONS, hostOf } from "./sites.js";
+import { Fragment, useEffect, useMemo, useRef, useState } from "react";
+import { FEATURED, FILM, SECTIONS, hostOf } from "./sites.js";
 import "./hub.css";
 
 const FILTERS = [
@@ -175,6 +175,47 @@ function Showcase({ item }) {
   );
 }
 
+// the film: just a poster until someone presses play, so YouTube isn't loaded (or told) before that
+function Film({ theme }) {
+  const [playing, setPlaying] = useState(false);
+  const player = useRef(null);
+  useEffect(() => { if (playing) player.current?.focus(); }, [playing]);
+  return (
+    <section
+      id="the-kettles-on"
+      className={`section mood-pastel${theme === "neon" ? " band" : ""}`}
+    >
+      <div className="section-head">
+        <h2><span aria-hidden="true">{FILM.icon}</span> {FILM.label}</h2>
+        <p>{FILM.blurb}</p>
+      </div>
+      <div className="film">
+        <div className="film-screen">
+          {playing ? (
+            <iframe
+              ref={player}
+              src={`https://www.youtube-nocookie.com/embed/${FILM.youtube}?autoplay=1&rel=0&playsinline=1`}
+              title={`${FILM.label} (film)`}
+              allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+            />
+          ) : (
+            <button className="film-play" onClick={() => setPlaying(true)} aria-label={`Play ${FILM.label}, ${FILM.length}`}>
+              <img src={FILM.poster} alt="" width="1280" height="720" loading="lazy" decoding="async" />
+              <span className="film-pill" aria-hidden="true">▶ put the kettle on <small>{FILM.length}</small></span>
+            </button>
+          )}
+        </div>
+        <div className="film-foot">
+          <p>{FILM.about}</p>
+          <a className="film-link" href={`https://youtu.be/${FILM.youtube}`} {...NEW_TAB}>watch on YouTube ↗</a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Nimbus() {
   const [m, setM] = useState(() => pick(NIMBUS));
   const [open, setOpen] = useState(false);
@@ -251,6 +292,8 @@ export default function Hub() {
       .filter((s) => s.items.length);
   }, [filter, q]);
 
+  const filmFound = q && `${FILM.label} ${FILM.blurb} ${FILM.about} ${FILM.words}`.toLowerCase().includes(q);
+
   const total = new Set(SECTIONS.flatMap((s) => s.items.map((i) => i.id))).size; // some worlds live in two sections
 
   return (
@@ -302,8 +345,8 @@ export default function Hub() {
         </nav>
 
         {sections.map((s) => (
+          <Fragment key={s.id}>
           <section
-            key={s.id}
             id={s.id}
             className={`section mood-${s.mood}${s.mood !== theme ? " band" : ""}`}
           >
@@ -319,9 +362,13 @@ export default function Hub() {
                 .map((i) => <Card key={i.id} item={i} picture={s.pictures} />)}
             </div>}
           </section>
+          {s.id === "cosy" && filter === "all" && !q && <Film theme={theme} />}
+          </Fragment>
         ))}
 
-        {!sections.length && (
+        {filmFound && <Film theme={theme} />}
+
+        {!sections.length && !filmFound && (
           <p className="empty">nothing called “{query}” yet… but something is growing 🌱</p>
         )}
 
